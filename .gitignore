@@ -1,5 +1,6 @@
 node_modules/
 dist/
+build/
 .vite/
 .env
 .env.*
@@ -7,6 +8,10 @@ dist/
 server/node_modules/
 server/.env
 server/.env.*
+!server/.env.example
+*.key
+*.pem
+*.p12
 tsconfig.tsbuildinfo
 *.tsbuildinfo
 .DS_Store
