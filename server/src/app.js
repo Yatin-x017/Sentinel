@@ -10,7 +10,12 @@ import scansRoutes from "./routes/scans.routes.js";
 const app = express()
 app.set("trust proxy", 1)
 
-const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173", process.env.CLIENT_ORIGIN].filter(Boolean)
+const extraOrigins = (process.env.CLIENT_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173", ...extraOrigins]
 
 app.use(
   cors({

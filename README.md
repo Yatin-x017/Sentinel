@@ -156,7 +156,15 @@ The mock adapters choose a scenario from the submitted email:
 
 ## Deployment
 
-`render.yaml` defines two Render services: `sentinel-api` (Node web service from `server/`) and `sentinel-site` (static build from `dist/`).
+### Cloudflare Pages (frontend) + Railway (API) + MongoDB Atlas
+
+1. **Database (MongoDB Atlas):** Create a MongoDB Atlas cluster and copy the connection string as `MONGODB_URI`.
+2. **Backend API (Railway):** Create a Railway service from `server/` (root directory: `server`, start command: `npm start`). Set `MONGODB_URI`, `EMAIL_HMAC_SECRET`, `OTP_HMAC_SECRET`, `CLIENT_ORIGIN` (comma-separated preview/production origins), `DEV_LOG_OTP` (`false` in production), and `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`.
+3. **Frontend (Cloudflare Pages):** Build command `npm run build`, output directory `dist`. Set `VITE_API_URL` to your Railway API public URL.
+
+### Render blueprint
+
+`render.yaml` also defines two Render services: `sentinel-api` (Node web service from `server/`) and `sentinel-site` (static build from `dist/`).
 
 - Set `MONGODB_URI`, both HMAC secrets, `CLIENT_ORIGIN` and the SMTP variables on the API.
 - Set `VITE_API_URL` to the public API URL on the site.
